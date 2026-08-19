@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BITS — Benin Intelligence & Territory System</title>
+  <meta name="description" content="Prototype BITS — portail sécurisé de signalement et d'intelligence territoriale.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="brand">
+      <div class="logo">BITS</div>
+      <h1>Benin Intelligence &amp; Territory System</h1>
+      <p>Prototype — portail de signalement et d'intelligence territoriale</p>
+    </section>
+
+    <section class="card" id="loginCard">
+      <h2>Accès sécurisé</h2>
+      <p class="muted">Choisissez votre profil. Cette version est une démonstration : aucun vrai NPI ou matricule ne doit être saisi.</p>
+
+      <div class="roles" role="tablist" aria-label="Type de compte">
+        <button class="role active" data-role="citizen">Citoyen</button>
+        <button class="role" data-role="security">Sécurité</button>
+        <button class="role" data-role="justice">Justice</button>
+        <button class="role" data-role="admin">Administration</button>
+      </div>
+
+      <form id="loginForm">
+        <label for="identifier" id="identifierLabel">NPI</label>
+        <input id="identifier" name="identifier" autocomplete="off"
+               placeholder="Exemple : NPI-DEMO-0001" required>
+        <p class="hint" id="identifierHint">Prototype uniquement — utilisez une valeur fictive.</p>
+
+        <label for="otp">Code de démonstration</label>
+        <input id="otp" name="otp" inputmode="numeric" maxlength="6"
+               placeholder="123456" required>
+        <p class="hint">Code de démonstration : <strong>123456</strong></p>
+
+        <button class="primary" type="submit">Continuer</button>
+      </form>
+
+      <div id="message" class="message" aria-live="polite"></div>
+    </section>
+
+    <section class="dashboard hidden" id="dashboard">
+      <div class="topbar">
+        <div>
+          <span class="eyebrow" id="profileBadge">CITOYEN</span>
+          <h2 id="welcome">Bienvenue dans BITS</h2>
+        </div>
+        <button class="secondary" id="logout">Se déconnecter</button>
+      </div>
+
+      <div class="grid" id="citizenPanel">
+        <article class="panel">
+          <h3>📍 Signaler un événement</h3>
+          <p>Décrire un fait observé et transmettre sa localisation aux services compétents.</p>
+          <button class="primary" onclick="alert('Prototype : le formulaire de signalement sera connecté au serveur dans la prochaine étape.')">Nouveau signalement</button>
+        </article>
+        <article class="panel">
+          <h3>🔎 Mes signalements</h3>
+          <p>Suivre les signalements associés à votre compte.</p>
+          <span class="status">Prototype</span>
+        </article>
+      </div>
+
+      <div class="grid hidden" id="institutionPanel">
+        <article class="panel">
+          <h3>🗺️ Carte opérationnelle</h3>
+          <p>Visualisation des événements auxquels le compte est autorisé à accéder.</p>
+          <span class="status">Accès contrôlé</span>
+        </article>
+        <article class="panel">
+          <h3>📂 Dossiers</h3>
+          <p>Recherche et suivi des dossiers selon les permissions du profil.</p>
+          <span class="status">Accès contrôlé</span>
+        </article>
+        <article class="panel">
+          <h3>📊 Analyses</h3>
+          <p>Statistiques territoriales et tendances à partir des données autorisées.</p>
+          <span class="status">Accès contrôlé</span>
+        </article>
+      </div>
+
+      <div class="notice">
+        <strong>Architecture de sécurité :</strong>
+        dans la version de production, l'identité, les rôles et les autorisations seront vérifiés côté serveur.
+        L'interface seule ne pourra jamais décider qu'un NPI ou un matricule est valide.
+      </div>
+    </section>
+
+    <footer>BITS v0.1 • Prototype non opérationnel • République du Bénin</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
